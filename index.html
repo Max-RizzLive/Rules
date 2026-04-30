@@ -1,0 +1,583 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIZZ LIVE — General Rules</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold1: #FFD700;
+    --gold2: #FFA500;
+    --gold3: #FF6B00;
+    --gold4: #FFEC6E;
+    --pink:  #FF2D78;
+    --purple:#7B2FFF;
+    --blue:  #1A0AFF;
+    --cyan:  #00F5FF;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #0a0010;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-wrap {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,45,120,.45) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 10%, rgba(123,47,255,.55) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 55%, rgba(255,107,0,.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 85%, rgba(26,10,255,.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(255,45,120,.35) 0%, transparent 50%),
+      linear-gradient(135deg, #1a0030 0%, #0d0020 40%, #1a0010 100%);
+    animation: bgShift 10s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0%   { filter: hue-rotate(0deg) brightness(1); }
+    50%  { filter: hue-rotate(20deg) brightness(1.08); }
+    100% { filter: hue-rotate(-15deg) brightness(1.05); }
+  }
+
+  /* Grid texture overlay */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed; border-radius: 50%;
+    filter: blur(60px); pointer-events: none; z-index: 1;
+    animation: orbFloat linear infinite;
+  }
+  .orb1 { width:300px;height:300px;background:rgba(255,45,120,.3);top:-80px;left:-60px;animation-duration:18s; }
+  .orb2 { width:250px;height:250px;background:rgba(123,47,255,.35);top:30%;right:-80px;animation-duration:22s;animation-delay:-8s; }
+  .orb3 { width:200px;height:200px;background:rgba(255,160,0,.25);bottom:20%;left:-50px;animation-duration:16s;animation-delay:-4s; }
+  .orb4 { width:180px;height:180px;background:rgba(0,245,255,.2);bottom:-60px;right:10%;animation-duration:20s;animation-delay:-12s; }
+  @keyframes orbFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    33%      { transform: translateY(-40px) scale(1.05); }
+    66%      { transform: translateY(25px) scale(.95); }
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    position: relative; z-index: 10;
+    max-width: 680px; margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    padding: 6px 24px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 30px rgba(255,45,120,.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 30px rgba(255,45,120,.6); }
+    50%      { box-shadow: 0 0 55px rgba(255,45,120,.9), 0 0 80px rgba(123,47,255,.4); }
+  }
+
+  .hero-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    line-height: 1;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg,
+      var(--gold1) 0%,
+      var(--gold4) 20%,
+      #fff 35%,
+      var(--gold1) 50%,
+      var(--gold2) 65%,
+      var(--gold4) 80%,
+      var(--gold1) 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShine 3s linear infinite;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,.5));
+  }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    color: #fff;
+    letter-spacing: 8px;
+    margin-top: -8px;
+    text-shadow: 0 0 30px rgba(255,255,255,.4);
+  }
+  .hero-tagline {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.75);
+    letter-spacing: 3px;
+    margin-top: 14px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--pink), var(--cyan), var(--purple));
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShine 4s linear infinite;
+  }
+
+  @keyframes goldShine {
+    to { background-position: 300% center; }
+  }
+
+  /* Decorative divider */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 30px 0;
+  }
+  .divider-line {
+    flex: 1; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold1), transparent);
+  }
+  .divider-diamond {
+    width: 10px; height: 10px;
+    background: var(--gold1);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px var(--gold1);
+    animation: diamondPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes diamondPulse {
+    0%,100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 12px var(--gold1); }
+    50%      { transform: rotate(45deg) scale(1.3); box-shadow: 0 0 25px var(--gold1), 0 0 40px var(--gold2); }
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 24px;
+    padding: 30px 28px 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .section-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,.5),
+      0 0 40px rgba(255,215,0,.15),
+      inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .section-card::before {
+    content:'';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--gold1), var(--cyan), var(--pink));
+    background-size: 300% auto;
+    animation: goldShine 3s linear infinite;
+  }
+
+  /* Corner accent */
+  .section-card::after {
+    content:'';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(255,215,0,.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── ANIMATED GOLD HEADING ── */
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .heading-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px rgba(34,197,94,.5);
+    animation: iconPop 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes iconPop {
+    0%,100% { transform: scale(1); box-shadow: 0 0 20px rgba(34,197,94,.5); }
+    50%      { transform: scale(1.08); box-shadow: 0 0 35px rgba(34,197,94,.8); }
+  }
+  .heading-text {
+    background: linear-gradient(90deg,
+      var(--gold1) 0%,
+      var(--gold4) 15%,
+      #fff8dc 30%,
+      var(--gold1) 45%,
+      var(--gold2) 60%,
+      var(--gold3) 75%,
+      var(--gold1) 90%,
+      var(--gold4) 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShine 2.5s linear infinite;
+    filter: drop-shadow(0 2px 8px rgba(255,165,0,.4));
+    text-shadow: none;
+  }
+  .heading-amp {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFD700, #FF6B00);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 12px rgba(255,107,0,.5);
+    animation: ampWiggle 2s ease-in-out infinite;
+    -webkit-text-fill-color: white;
+  }
+  @keyframes ampWiggle {
+    0%,100% { transform: rotate(-3deg) scale(1); }
+    50%      { transform: rotate(3deg) scale(1.1); }
+  }
+
+  /* ── RULE ITEMS ── */
+  .rules-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .rule-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    color: rgba(255,255,255,.9);
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: background .25s, transform .2s;
+  }
+  .rule-item:hover {
+    background: rgba(255,215,0,.08);
+    border-color: rgba(255,215,0,.2);
+    transform: translateX(4px);
+  }
+  .rule-bullet {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold1), var(--gold3));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem;
+    color: #1a0030;
+    font-weight: 900;
+    margin-top: 1px;
+    box-shadow: 0 0 10px rgba(255,215,0,.4);
+  }
+
+  /* ── LIVE BADGE ── */
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .9rem; letter-spacing: 3px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(225,29,72,.6);
+    animation: livePulse 1s ease-in-out infinite;
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #fff;
+    animation: livePulse 1s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%,100% { opacity: 1; }
+    50%      { opacity: .65; }
+  }
+
+  /* ── FOOTER BANNER ── */
+  .footer-banner {
+    text-align: center;
+    padding: 40px 28px;
+    background: linear-gradient(135deg, rgba(255,45,120,.15), rgba(123,47,255,.2), rgba(255,215,0,.1));
+    border: 1px solid rgba(255,215,0,.25);
+    border-radius: 24px;
+    margin-top: 12px;
+    position: relative; overflow: hidden;
+  }
+  .footer-banner::before {
+    content:'';
+    position: absolute; inset: 0;
+    background: linear-gradient(45deg,
+      transparent 30%, rgba(255,215,0,.06) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 200%; }
+    100% { background-position: -200% -200%; }
+  }
+  .footer-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    letter-spacing: 4px;
+    background: linear-gradient(90deg,
+      var(--gold1) 0%, var(--gold4) 20%, #fff 40%,
+      var(--gold2) 60%, var(--gold3) 80%, var(--gold1) 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShine 2s linear infinite;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,.5));
+    line-height: 1.2;
+  }
+  .footer-sub {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: rgba(255,255,255,.7);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  .coin-row {
+    font-size: 1.8rem;
+    margin: 16px 0 0;
+    animation: coinSpin 4s ease-in-out infinite;
+  }
+  @keyframes coinSpin {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .section-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp .7s ease forwards;
+  }
+  .section-card:nth-child(1) { animation-delay: .1s; }
+  .section-card:nth-child(2) { animation-delay: .2s; }
+  .section-card:nth-child(3) { animation-delay: .3s; }
+  .section-card:nth-child(4) { animation-delay: .4s; }
+  .section-card:nth-child(5) { animation-delay: .5s; }
+  .section-card:nth-child(6) { animation-delay: .6s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Particles */
+  .particle {
+    position: fixed; pointer-events: none; z-index: 2;
+    border-radius: 50%;
+    animation: particleDrift linear infinite;
+  }
+  @keyframes particleDrift {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .6; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-wrap"></div>
+<div class="bg-grid"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="orb orb4"></div>
+
+<!-- Floating particles -->
+<script>
+  (function(){
+    const colors = ['#FFD700','#FFA500','#FF2D78','#7B2FFF','#00F5FF'];
+    for(let i=0;i<18;i++){
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random()*6+3;
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random()*100}vw;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration:${Math.random()*12+8}s;
+        animation-delay:${Math.random()*-15}s;
+        opacity:.7;
+      `;
+      document.body.appendChild(p);
+    }
+  })();
+</script>
+
+<div class="content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🎬 FOR VIDEO BROADCASTING</div>
+    <div class="hero-brand">RIZZ LIVE</div>
+    <div class="hero-sub">General Rules</div>
+    <div class="hero-tagline">✦ Follow the rules · Earn the rewards ✦</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 1. MANDATORY SITTING CAMERA POSITION -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">📷</div>
+      <span class="heading-text">Mandatory Sitting<br>Camera Position</span>
+    </h2>
+    <ul class="rules-list">
+      <li class="rule-item"><span class="rule-bullet">★</span>Hosts must sit properly and face the camera at all times.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Your face must be clearly visible with good lighting.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Place the camera at eye level.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Stay seated during the live session.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Do not go live while cooking or doing house chores.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>No cleaning or multitasking during live.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Do not lie on a bed or couch while live.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Avoid unclear or awkward camera angles.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Do not hold or shake your phone while streaming.</li>
+    </ul>
+  </div>
+
+  <!-- 2. BACKGROUND & ENVIRONMENT -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">🎨</div>
+      <span class="heading-text">Background <span class="heading-amp">&amp;</span><br>Environment</span>
+    </h2>
+    <ul class="rules-list">
+      <li class="rule-item"><span class="rule-bullet">★</span>Keep your background clean and tidy.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Ensure a quiet environment (avoid loud or distracting noise).</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Dress properly and follow platform dress guidelines.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>No unrelated people should appear on camera.</li>
+    </ul>
+  </div>
+
+  <!-- 3. TECHNICAL REQUIREMENTS -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">⚙️</div>
+      <span class="heading-text">Technical<br>Requirements</span>
+    </h2>
+    <ul class="rules-list">
+      <li class="rule-item"><span class="rule-bullet">★</span>Use a stable internet connection.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Make sure your audio is clear (use a microphone if possible).</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Maintain good video quality and clear resolution.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Keep your camera stable (a tripod is recommended).</li>
+    </ul>
+  </div>
+
+  <!-- 4. PROFESSIONAL BEHAVIOR -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">💼</div>
+      <span class="heading-text">Professional<br>Behavior</span>
+    </h2>
+    <ul class="rules-list">
+      <li class="rule-item"><span class="rule-bullet">★</span>Stay focused throughout the live session.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Actively engage and interact with viewers.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Avoid taking phone calls during live.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Do not run inactive or meaningless live sessions.</li>
+      <li class="rule-item"><span class="rule-bullet">★</span>Always maintain respectful and professional behavior.</li>
+    </ul>
+  </div>
+
+  <!-- 5. VIOLATION PENALTIES -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">⚠️</div>
+      <span class="heading-text">Violation <span class="heading-amp">&amp;</span><br>Penalties</span>
+    </h2>
+    <ul class="rules-list">
+      <li class="rule-item">
+        <span class="rule-bullet" style="background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 0 10px rgba(239,68,68,.5);">1</span>
+        <span><strong style="color:#fca5a5;">First violation:</strong> Live will be stopped until the end of the day.</span>
+      </li>
+      <li class="rule-item">
+        <span class="rule-bullet" style="background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 0 10px rgba(249,115,22,.5);">2</span>
+        <span><strong style="color:#fdba74;">Second violation:</strong> Live will be suspended for one week.</span>
+      </li>
+      <li class="rule-item">
+        <span class="rule-bullet" style="background:linear-gradient(135deg,#7f1d1d,#450a0a);box-shadow:0 0 10px rgba(127,29,29,.6);">3</span>
+        <span><strong style="color:#fecaca;">Third violation:</strong> Permanent removal of authentication.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 6. EXTRA REWARD ELIGIBILITY -->
+  <div class="section-card">
+    <h2 class="section-heading">
+      <div class="heading-icon">🏆</div>
+      <span class="heading-text">Extra Reward<br>Eligibility</span>
+    </h2>
+    <p style="color:rgba(255,255,255,.75);font-size:.95rem;font-weight:600;margin-bottom:16px;">Extra rewards will only be given to hosts who:</p>
+    <ul class="rules-list">
+      <li class="rule-item"><span class="rule-bullet">💰</span>Maintain a professional setup.</li>
+      <li class="rule-item"><span class="rule-bullet">💰</span>Complete the required live hours.</li>
+      <li class="rule-item"><span class="rule-bullet">💰</span>Follow all community guidelines.</li>
+      <li class="rule-item"><span class="rule-bullet">💰</span>Keep good engagement and content quality.</li>
+    </ul>
+  </div>
+
+  <!-- FOOTER BANNER -->
+  <div class="footer-banner">
+    <div class="coin-row">🪙 🪙 🪙 🪙 🪙</div>
+    <div class="footer-headline">Follow the Rules,<br>Earn the Rewards.</div>
+    <div class="footer-sub">Rizz Live — Where Every Rule Unlocks a Reward</div>
+    <div class="coin-row">🪙 🪙 🪙 🪙 🪙</div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+  // Intersection Observer for scroll-reveal
+  const cards = document.querySelectorAll('.section-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => { c.style.animationPlayState = 'paused'; observer.observe(c); });
+</script>
+</body>
+</html>
